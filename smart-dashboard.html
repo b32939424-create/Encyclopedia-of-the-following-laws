@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>📚 موسوعة القوانين التفاعلية</title>
+  <style>
+    body { font-family: 'Tahoma'; background: linear-gradient(135deg,#0f0f0f,#1a1a1a); color:#fff; text-align:center; margin:0; }
+    h1 { margin-top:20px; font-size:32px; color:#00e0ff; text-shadow:0 0 10px #00e0ff; }
+    .tabs { display:flex; justify-content:center; margin:20px; }
+    .tab { padding:12px 25px; margin:0 8px; background:#333; cursor:pointer; border-radius:8px; transition:0.3s; }
+    .tab:hover { background:#555; transform:scale(1.05); }
+    .tab.active { background:#0078d7; box-shadow:0 0 10px #0078d7; }
+    .laws { display:none; margin-top:20px; animation:fadeIn 0.5s ease-in-out; }
+    .law-card { background:#222; margin:15px auto; padding:20px; width:60%; border-radius:12px; box-shadow:0 0 15px rgba(0,0,0,0.6); }
+    a { display:inline-block; margin-top:10px; padding:10px 20px; background:#0078d7; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s; }
+    a:hover { background:#00e0ff; transform:scale(1.1); }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+  </style>
+</head>
+<body>
+  <h1>📚 موسوعة القوانين التفاعلية</h1>
+  <div class="tabs">
+    <div class="tab active" data-target="physics">⚡ قوانين الفيزياء</div>
+    <div class="tab" data-target="math">➗ قوانين الرياضيات</div>
+    <div class="tab" data-target="chemistry">⚗️ قوانين الكيمياء</div>
+  </div>
+
+  <!-- قوانين الفيزياء -->
+  <div id="physics" class="laws" style="display:block;">
+    <div class="law-card">
+      <h3>قانون الجاذبية 🌍</h3>
+      <a href="gravity.html">ابدأ المشهد 🎬</a>
+    </div>
+    <div class="law-card">
+      <h3>قانون نيوتن الثاني 🚀</h3>
+      <a href="force.html">ابدأ المشهد 🎬</a>
+    </div>
+  </div>
+
+  <!-- قوانين الرياضيات -->
+  <div id="math" class="laws">
+    <div class="law-card">
+      <h3>نظرية فيثاغورس 📐</h3>
+      <a href="pythagoras.html">ابدأ المشهد 🎬</a>
+    </div>
+    <div class="law-card">
+      <h3>قانون الجمع ➕</h3>
+      <a href="addition.html">ابدأ المشهد 🎬</a>
+    </div>
+  </div>
+
+  <!-- قوانين الكيمياء -->
+  <div id="chemistry" class="laws">
+    <div class="law-card">
+      <h3>قانون حفظ الكتلة ⚖️</h3>
+      <a href="mass.html">ابدأ المشهد 🎬</a>
+    </div>
+    <div class="law-card">
+      <h3>قانون النسب الثابتة 🔬</h3>
+      <a href="ratio.html">ابدأ المشهد 🎬</a>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelectorAll('.laws').forEach(l => l.style.display = 'none');
+        document.getElementById(tab.dataset.target).style.display = 'block';
+  
+      });
+    });
+  </script>
+</body>
+</html> 
+
+ 
